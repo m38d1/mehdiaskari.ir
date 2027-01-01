@@ -1,5 +1,5 @@
 /* mehdiaskari.ir — offline cache service worker */
-const CACHE = 'mehdiaskari-v64';
+const CACHE = 'mehdiaskari-v65';
 
 const PRECACHE = [
   './',

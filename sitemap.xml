@@ -2,9 +2,27 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://mehdiaskari.ir/</loc>
-    <lastmod>2026-11-08</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
+  </url>
+  <url>
+    <loc>https://mehdiaskari.ir/resume/</loc>
+    <lastmod>2027-01-01</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://mehdiaskari.ir/resume/Mehdi-Askari-Resume-FA.pdf</loc>
+    <lastmod>2027-01-01</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://mehdiaskari.ir/resume/Mehdi-Askari-Resume-EN.pdf</loc>
+    <lastmod>2027-01-01</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
   </url>
   <url>
     <loc>https://mehdiaskari.ir/blog/all/</loc>
@@ -14,19 +32,19 @@
   </url>
   <url>
     <loc>https://mehdiaskari.ir/lab/</loc>
-    <lastmod>2026-10-25</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://mehdiaskari.ir/lab/evm/</loc>
-    <lastmod>2026-10-25</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://mehdiaskari.ir/lab/weight-factor/</loc>
-    <lastmod>2026-10-25</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -56,85 +74,85 @@
   </url>
   <url>
     <loc>https://mehdiaskari.ir/blog/excel-custom-number-formats/</loc>
-    <lastmod>2026-10-17</lastmod>
+    <lastmod>2026-10-25</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://mehdiaskari.ir/blog/mikrotik-wan-failover/</loc>
-    <lastmod>2026-10-17</lastmod>
+    <lastmod>2026-10-25</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://mehdiaskari.ir/blog/git-worktree-parallel/</loc>
-    <lastmod>2026-10-17</lastmod>
+    <lastmod>2026-10-25</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://mehdiaskari.ir/blog/schedule-health-checks/</loc>
-    <lastmod>2026-09-21</lastmod>
+    <lastmod>2026-10-25</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://mehdiaskari.ir/blog/mikrotik-load-balancing-filters/</loc>
-    <lastmod>2026-09-06</lastmod>
+    <lastmod>2026-10-25</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://mehdiaskari.ir/blog/msp-power-tricks/</loc>
-    <lastmod>2026-09-06</lastmod>
+    <lastmod>2026-10-25</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://mehdiaskari.ir/blog/p6-global-change/</loc>
-    <lastmod>2026-09-06</lastmod>
+    <lastmod>2026-10-25</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://mehdiaskari.ir/blog/power-query-site-progress/</loc>
-    <lastmod>2026-09-06</lastmod>
+    <lastmod>2026-10-25</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://mehdiaskari.ir/blog/gale-openwrt-custom-firmware/</loc>
-    <lastmod>2026-09-04</lastmod>
+    <lastmod>2026-10-25</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://mehdiaskari.ir/blog/weight-factor-excel-msp/</loc>
-    <lastmod>2026-09-03</lastmod>
+    <lastmod>2026-10-25</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://mehdiaskari.ir/blog/p6-power-bi-dashboard/</loc>
-    <lastmod>2026-09-03</lastmod>
+    <lastmod>2026-10-25</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://mehdiaskari.ir/blog/pmi-ai-project-patterns/</loc>
-    <lastmod>2026-09-02</lastmod>
+    <lastmod>2026-10-25</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://mehdiaskari.ir/blog/from-code-to-gantt/</loc>
-    <lastmod>2026-09-02</lastmod>
+    <lastmod>2026-10-25</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://mehdiaskari.ir/blog/network-lessons-industrial-site/</loc>
-    <lastmod>2026-09-02</lastmod>
+    <lastmod>2026-10-25</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>

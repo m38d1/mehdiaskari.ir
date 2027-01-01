@@ -3,10 +3,19 @@
 make-sitemap.py — generate sitemap.xml from posts.json + known pages.
 
 Order and priorities mirror the hand-maintained file this replaces:
-home, blog archive, lab pages, then posts newest-first. lastmod comes from
-posts.json dates (posts, home, archive) and git history (lab pages); when git
-has no date (fresh file, shallow clone) the tag is omitted rather than guessed,
-because a wrong lastmod is worse than none for crawlers.
+home, resume page and its two PDFs, blog archive, lab pages, then posts
+newest-first.
+
+lastmod is explicit, never guessed:
+  * static pages carry their date in STATIC — bump it in the same commit that
+    changes the page (the resume page, the lab tools and the home page were
+    last touched by v65 on 2027-01-01);
+  * a post uses its optional "updated" date in posts.json when one is listed
+    (the last real edit) and its published "date" otherwise.
+
+The earlier git-log lookup made `--check` depend on the checkout: a shallow or
+fresh clone fell back to the newest post date and reported a stale sitemap for
+a file that was correct on the server.
 
 Usage:
     python3 tools/make-sitemap.py            # rewrite sitemap.xml when dirty
@@ -14,7 +23,6 @@ Usage:
 """
 import json
 import re
-import subprocess
 import sys
 import xml.etree.ElementTree as ET
 from pathlib import Path
@@ -24,28 +32,21 @@ POSTS_JSON = ROOT / "posts.json"
 SITEMAP = ROOT / "sitemap.xml"
 SITE = "https://mehdiaskari.ir"
 
+# (path, changefreq, priority, lastmod)
 STATIC = [
-    ("/", "weekly", "1.0", None),
-    ("/blog/all/", "weekly", "0.8", None),
-    ("/lab/", "weekly", "0.8", "lab/index.html"),
-    ("/lab/evm/", "weekly", "0.8", "lab/evm/index.html"),
-    ("/lab/weight-factor/", "monthly", "0.8", "lab/weight-factor/index.html"),
-    ("/project-controls/", "monthly", "0.8", "project-controls/index.html"),
-    ("/claude-academy/", "monthly", "0.8", "claude-academy/index.html"),
+    ("/", "weekly", "1.0", "2027-01-01"),
+    ("/resume/", "monthly", "0.9", "2027-01-01"),
+    ("/resume/Mehdi-Askari-Resume-FA.pdf", "monthly", "0.6", "2027-01-01"),
+    ("/resume/Mehdi-Askari-Resume-EN.pdf", "monthly", "0.6", "2027-01-01"),
+    ("/blog/all/", "weekly", "0.8", "2026-11-08"),
+    ("/lab/", "weekly", "0.8", "2027-01-01"),
+    ("/lab/evm/", "weekly", "0.8", "2027-01-01"),
+    ("/lab/weight-factor/", "monthly", "0.8", "2027-01-01"),
+    ("/project-controls/", "monthly", "0.8", "2026-10-25"),
+    ("/claude-academy/", "monthly", "0.8", "2026-11-07"),
 ]
 
 DATE_RE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
-
-
-def git_date(rel: str):
-    try:
-        out = subprocess.run(
-            ["git", "log", "-1", "--format=%cd", "--date=short", "--", rel],
-            cwd=str(ROOT), capture_output=True, text=True, timeout=15)
-        d = out.stdout.strip()
-        return d if DATE_RE.match(d) else None
-    except Exception:
-        return None
 
 
 def build() -> str:
@@ -54,21 +55,16 @@ def build() -> str:
     for p in posts:
         if not DATE_RE.match(p.get("date", "")):
             raise SystemExit(f"posts.json: bad date for {p.get('slug')}")
-    newest = max(p["date"] for p in posts)
+        if "updated" in p and not DATE_RE.match(p.get("updated", "")):
+            raise SystemExit(f"posts.json: bad updated date for {p.get('slug')}")
 
-    urls = []
-    for path, freq, prio, src in STATIC:
-        if src is None:
-            lastmod = newest
-        else:
-            lastmod = git_date(src) or newest
-        urls.append((path, lastmod, freq, prio))
+    urls = list(STATIC)
     for p in sorted(posts, key=lambda x: x["date"], reverse=True):
-        urls.append((f"/blog/{p['slug']}/", p["date"], "monthly", "0.7"))
+        urls.append((f"/blog/{p['slug']}/", "monthly", "0.7", p.get("updated") or p["date"]))
 
     lines = ['<?xml version="1.0" encoding="UTF-8"?>',
              '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
-    for path, lastmod, freq, prio in urls:
+    for path, freq, prio, lastmod in urls:
         lines += ["  <url>",
                   f"    <loc>{SITE}{path}</loc>",
                   f"    <lastmod>{lastmod}</lastmod>",

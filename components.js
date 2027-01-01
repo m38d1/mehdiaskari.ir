@@ -499,7 +499,7 @@
       cmds.push({ icon:'i-globe', group:L('عملیات','Action'), fa:'تغییر زبان به انگلیسی', en:'Switch language to English', run:function(){ if(window.__setLang) window.__setLang(getLang()==='en'?'fa':'en'); } });
       cmds.push({ icon:'i-copy', group:L('کپی','Copy'), fa:'کپی ایمیل', en:'Copy email', run:function(el){ copyText('me@mehdiaskari.ir', el); } });
       cmds.push({ icon:'i-github', group:L('باز کردن','Open'), fa:'باز کردن گیت‌هاب', en:'Open GitHub', run:function(){ window.open('https://github.com/m38d1','_blank'); } });
-      cmds.push({ icon:'i-download', group:L('عملیات','Action'), fa:'دانلود رزومه (PDF)', en:'Download resume (PDF)', run:function(){ location.href='/resume-fa.pdf'; } });
+      cmds.push({ icon:'i-download', group:L('عملیات','Action'), fa:'دانلود رزومه (PDF)', en:'Download resume (PDF)', run:function(){ location.href='/resume/Mehdi-Askari-Resume-' + (getLang()==='en'?'EN':'FA') + '.pdf'; } });
       cmds.push({ icon:'i-arrow-up', group:L('عملیات','Action'), fa:'برو به بالای صفحه', en:'Scroll to top', run:function(){ window.scrollTo({top:0, behavior:'smooth'}); } });
       return cmds;
     }
