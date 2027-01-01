@@ -1,5 +1,5 @@
 /* mehdiaskari.ir — offline cache service worker */
-const CACHE = 'mehdiaskari-v63';
+const CACHE = 'mehdiaskari-v64';
 
 const PRECACHE = [
   './',
@@ -28,6 +28,10 @@ const PRECACHE = [
   './project-controls/index.html',
   './claude-academy/',
   './claude-academy/index.html',
+  './resume/',
+  './resume/index.html',
+  './resume/Mehdi-Askari-Resume-FA.pdf',
+  './resume/Mehdi-Askari-Resume-EN.pdf',
   './assets/apps/expense-ledger-fa.webp',
   './assets/apps/movies-list-fa.webp',
   './assets/apps/pmbok8-offline.webp',

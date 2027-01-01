@@ -552,6 +552,18 @@
     100%{ transform:translateX(-220px) skewX(-18deg); opacity:0; }
   }
   @media (prefers-reduced-motion: reduce){ .btn-download::after{animation:none; display:none;} }
+  /* v64: resume / CV action button beside the PDF download */
+  .btn-cv{
+    display:inline-flex; align-items:center; gap:9px; min-height:52px; padding:0 22px;
+    font-family:'Vazirmatn', sans-serif; font-size:0.88rem; font-weight:600;
+    color:var(--text-muted); border:1px solid var(--border); border-radius:100px;
+    background:var(--glass-2); backdrop-filter:blur(22px) saturate(170%);
+    -webkit-backdrop-filter:blur(22px) saturate(170%);
+    transition:border-color .2s ease, color .2s ease, background .2s ease, transform .25s cubic-bezier(.2,.8,.2,1);
+  }
+  .btn-cv .ic{width:17px; height:17px; color:var(--teal);}
+  .btn-cv:hover, .btn-cv:focus-visible{border-color:var(--teal); color:var(--text); background:var(--teal-dim); transform:translateY(-2px);}
+  .btn-cv:focus-visible{outline:2px solid var(--teal); outline-offset:3px;}
 
   .schedule-card{
     max-width:580px; margin:0 auto;
@@ -1426,6 +1438,7 @@
     <a href="#apps" data-en="Offline Apps">اپ‌های آفلاین</a>
     <a href="/blog/all/" data-en="Blog">وبلاگ</a>
     <a href="#contact" data-en="Contact">تماس</a>
+    <a href="resume/" data-en="CV / Resume">رزومه / CV</a>
   </nav>
   <div class="menu-backdrop" id="menu-backdrop"></div>
 </header>
@@ -1459,6 +1472,10 @@
     <span class="ic-wrap"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M.5 9.9a.5.5 0 0 1 .5.5v2.5a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-2.5a.5.5 0 0 1 1 0v2.5a2 2 0 0 1-2 2H2a2 2 0 0 1-2-2v-2.5a.5.5 0 0 1 .5-.5"/><path d="M7.646 11.854a.5.5 0 0 0 .708 0l3-3a.5.5 0 0 0-.708-.708L8.5 10.293V1.5a.5.5 0 0 0-1 0v8.793L5.354 8.146a.5.5 0 1 0-.708.708z"/></svg></span>
     <span data-en="Download Resume (PDF)">دانلود رزومه (PDF)</span>
   </button>
+  <a class="btn-cv" href="resume/">
+    <svg class="ic" aria-hidden="true"><use href="#i-file"/></svg>
+    <span data-en="CV / Resume">رزومه / CV</span>
+  </a>
 </div>
   </div>
 
@@ -1901,6 +1918,7 @@
     <div class="contact-links">
       <a class="contact-link" href="tel:+989991231110" data-en='<span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.79 19.79 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg></span> Phone &nbsp;<span class="mono">09991231110</span>'><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.79 19.79 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg></span> تماس تلفنی &nbsp;<span class="mono">09991231110</span></a>
       <a class="contact-link" href="mailto:me@mehdiaskari.ir" data-en='<span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 6-10 7L2 6"/></svg></span> Email &nbsp;<span class="mono">me@mehdiaskari.ir</span>'><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 6-10 7L2 6"/></svg></span> ایمیل &nbsp;<span class="mono">me@mehdiaskari.ir</span></a>
+      <a class="contact-link" href="resume/"><span class="ic"><svg aria-hidden="true" focusable="false"><use href="#i-file"/></svg></span> <span data-en="CV / Resume">رزومه / CV</span> &nbsp;<span class="mono">mehdiaskari.ir/resume</span></a>
       <a class="contact-link" href="https://github.com/m38d1" target="_blank" rel="noopener" data-en='<span class="ic"><svg class="brand" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8"/></svg></span> GitHub &nbsp;<span class="mono">github.com/m38d1</span>'><span class="ic"><svg class="brand" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8"/></svg></span> گیت‌هاب &nbsp;<span class="mono">github.com/m38d1</span></a>
     </div>
     <div class="qr-card">
@@ -2389,6 +2407,7 @@
         { icon:'i-flask', group: lang==='en'?'Go to':'برو به', fa:'آزمایشگاه', en:'Lab', run:()=>{ location.href='/lab/'; } },
         { icon:'i-book', group: lang==='en'?'Go to':'برو به', fa:'مرکز کنترل پروژه', en:'Project Controls', run:()=>{ location.href='/project-controls/'; } },
         { icon:'i-book', group: lang==='en'?'Go to':'برو به', fa:'وبلاگ', en:'Blog', run:()=>{ location.href='/blog/all/'; } },
+        { icon:'i-file', group: lang==='en'?'Open':'باز کردن', fa:'باز کردن صفحهٔ رزومه', en:'Open resume page', run:()=>{ location.href='resume/'; } },
         { icon:'i-mail', group: lang==='en'?'Go to':'برو به', fa:'تماس', en:'Contact', run:()=>jump('#contact') },
         { icon: theme==='dark' ? 'i-sun' : 'i-moon', group: lang==='en'?'Action':'عملیات', fa: theme==='dark' ? 'حالت روشن' : 'حالت تاریک', en: theme==='dark' ? 'Light mode' : 'Dark mode', run:()=>{ applyTheme(theme==='dark'?'light':'dark', innerWidth/2, innerHeight/2); } },
         { icon:'i-globe', group: lang==='en'?'Action':'عملیات', fa:'تغییر زبان به EN', en:'Switch language to FA', run:()=> setLang(lang==='en'?'fa':'en') },
