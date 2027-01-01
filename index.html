@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
-<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#08090D">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0D1117">
 <meta name="theme-color" media="(prefers-color-scheme: light)" content="#F3F5F9">
 <link rel="preload" href="fonts/vazirmatn-arabic.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/vazirmatn-latin.woff2" as="font" type="font/woff2" crossorigin>
@@ -121,21 +121,22 @@
   }
 
   html[data-theme="dark"]{
-    --bg: #08090D;
-    --mesh1: rgba(91,140,255,0.16);
-    --mesh2: rgba(47,224,196,0.13);
-    --mesh3: rgba(246,178,85,0.07);
-    --glass: rgba(255,255,255,0.06);
-    --glass-2: rgba(255,255,255,0.11);
-    --border: rgba(255,255,255,0.16);
-    --border-soft: rgba(255,255,255,0.09);
-    --text: #F3F5F7;
-    --text-muted: #A9B3C1;
-    --text-dim: #95A0AE;
+    /* Obsidian Calm — #0D1117 deep calm surface, quiet borders, same accents */
+    --bg: #0D1117;
+    --mesh1: rgba(91,140,255,0.14);
+    --mesh2: rgba(47,224,196,0.11);
+    --mesh3: rgba(246,178,85,0.06);
+    --glass: rgba(255,255,255,0.045);
+    --glass-2: rgba(255,255,255,0.085);
+    --border: rgba(255,255,255,0.12);
+    --border-soft: rgba(255,255,255,0.065);
+    --text: #F3F5F8;
+    --text-muted: #A6B0BE;
+    --text-dim: #8E9AA9;
     --red: #E88C7C;
-    --teal-dim: rgba(47,224,196,0.14);
-    --card-shadow: inset 0 1px 1px rgba(255,255,255,0.16), inset 0 -1px 1px rgba(0,0,0,0.3), 0 24px 70px -30px rgba(0,0,0,0.6);
-    --nav-bg: rgba(10,12,16,0.5);
+    --teal-dim: rgba(47,224,196,0.13);
+    --card-shadow: inset 0 1px 1px rgba(255,255,255,0.09), inset 0 -1px 1px rgba(0,0,0,0.35), 0 24px 70px -30px rgba(0,0,0,0.72);
+    --nav-bg: rgba(13,17,23,0.68);
   }
 
   html[data-theme="light"]{
@@ -285,6 +286,12 @@
   nav a.active{color:var(--text);}
   nav a.active::after{transform:scaleX(1);}
   @media (max-width:700px){ nav ul{display:none;} }
+  /* seven nav links must stay on the pill at mid widths without crowding the logo */
+  @media (max-width:960px) and (min-width:701px){
+    .nav-right{gap:12px;}
+    nav ul{gap:11px;}
+    nav a{font-size:0.8rem;}
+  }
 
   .menu-toggle{
     display:none; width:32px; height:32px; border:none; background:transparent; cursor:pointer;
@@ -792,9 +799,125 @@
      sections with their 800px placeholder, then the layout grows as they render
      mid-scroll — so clicking "تماس" landed short of #contact. --anchor-offset is
      kept in sync with the real header height from JS. */
-  #experience, #education, #skills, #blog, #contact{
+  #experience, #education, #skills, #apps, #blog, #contact{
     scroll-margin-top: var(--anchor-offset, 104px);
   }
+
+  /* ---------- OFFLINE APPS LAB (05) ---------- */
+  .apps-intro{display:flex; align-items:center; justify-content:space-between; gap:18px; flex-wrap:wrap; margin-bottom:20px;}
+  .apps-intro p{flex:1 1 320px; color:var(--text-muted); font-size:.88rem; line-height:1.85; max-width:62ch; text-align:justify; text-align-last:right;}
+  html[lang="en"] .apps-intro p{text-align-last:left;}
+  .apps-hub-cta{
+    display:inline-flex; align-items:center; gap:9px; flex-shrink:0;
+    font-size:.86rem; font-weight:800; color:#08090D;
+    background:linear-gradient(135deg, var(--teal), var(--teal-2));
+    padding:11px 20px; border-radius:100px;
+    box-shadow:0 14px 34px -18px rgba(47,224,196,0.7);
+    transition:transform .2s ease, box-shadow .2s ease;
+  }
+  html[data-theme="light"] .apps-hub-cta{color:#ffffff;}
+  .apps-hub-cta:hover, .apps-hub-cta:focus-visible{transform:translateY(-2px); box-shadow:0 18px 40px -18px rgba(47,224,196,0.85);}
+  .apps-hub-cta:focus-visible{outline:2px solid var(--teal); outline-offset:3px;}
+  .apps-hub-cta .ic{width:14px; height:14px; fill:none; stroke:currentColor; stroke-width:2; stroke-linecap:round; stroke-linejoin:round;}
+  html[lang="en"] .apps-hub-cta .ic{transform:scaleX(-1);}
+
+  .apps-grid{display:grid; grid-template-columns:repeat(12, 1fr); gap:16px;}
+  .app-card{
+    grid-column:span 4; min-width:0;
+    display:flex; flex-direction:column;
+    background:var(--glass); border:1px solid var(--border);
+    backdrop-filter:blur(24px) saturate(170%);
+    border-radius:22px; overflow:hidden;
+    box-shadow:var(--card-shadow);
+    position:relative;
+    transition:border-color .25s ease, transform .25s ease, box-shadow .25s ease, background-color .5s ease;
+  }
+  .app-card--w7{grid-column:span 7;}
+  .app-card--w5{grid-column:span 5;}
+  .app-card--w6{grid-column:span 6;}
+  .app-card:hover{border-color:color-mix(in srgb, var(--app-acc, var(--teal)) 70%, var(--border)); transform:translateY(-4px); box-shadow:0 22px 46px -26px rgba(0,0,0,0.55);}
+  html[data-theme="light"] .app-card:hover{box-shadow:0 22px 46px -28px rgba(16,21,28,0.3);}
+  .app-card__cover{
+    display:block; position:relative; aspect-ratio:16 / 9; overflow:hidden;
+    background:#0D1117; border-bottom:1px solid var(--border-soft);
+  }
+  .app-card__cover img{display:block; width:100%; height:100%; object-fit:cover; transition:transform .6s cubic-bezier(.2,.8,.2,1);}
+  .app-card:hover .app-card__cover img{transform:scale(1.035);}
+  .app-card__cover:focus-visible{outline:2px solid var(--teal); outline-offset:-2px;}
+  .app-card__body{display:flex; flex-direction:column; gap:8px; padding:18px 20px 20px; flex:1; min-width:0;}
+  .app-card__meta{display:flex; align-items:center; gap:8px; flex-wrap:wrap;}
+  .app-card__pill{
+    display:inline-flex; align-items:center; gap:6px; white-space:nowrap;
+    font-size:.7rem; font-weight:700; line-height:1.6; color:var(--text);
+    padding:3px 11px; border-radius:100px;
+    border:1px solid color-mix(in srgb, var(--app-acc, var(--teal)) 45%, transparent);
+    background:color-mix(in srgb, var(--app-acc, var(--teal)) 13%, var(--glass-2));
+  }
+  .app-card__pill::before{content:""; width:6px; height:6px; border-radius:50%; flex-shrink:0; background:linear-gradient(135deg, var(--app-acc, var(--teal)), var(--app-acc2, var(--app-acc, var(--teal))));}
+  .app-card__flag{font-size:.58rem; letter-spacing:.1em; color:var(--text-dim); margin-inline-start:auto; white-space:nowrap;}
+  .app-card__title{font-size:1.04rem; font-weight:800; line-height:1.55;}
+  .app-card__title a{color:var(--text); text-decoration:none; transition:color .2s ease;}
+  .app-card__title a:hover, .app-card__title a:focus-visible{color:var(--teal);}
+  .app-card__title a:focus-visible{outline:2px solid var(--teal); outline-offset:3px; border-radius:4px;}
+  .app-card__desc{font-size:.8rem; color:var(--text-muted); line-height:1.8; text-align:justify; text-align-last:right;}
+  html[lang="en"] .app-card__desc{text-align-last:left;}
+  .app-card__cta{
+    margin-top:auto; align-self:flex-start;
+    display:inline-flex; align-items:center; gap:7px;
+    font-size:.78rem; font-weight:700; color:var(--teal);
+    border:1px solid var(--border); background:var(--glass-2);
+    padding:6px 14px; border-radius:100px;
+    transition:border-color .2s ease, background-color .2s ease, color .2s ease;
+  }
+  .app-card__cta:hover, .app-card__cta:focus-visible{border-color:var(--teal); background:var(--teal-dim);}
+  .app-card__cta:focus-visible{outline:2px solid var(--teal); outline-offset:2px;}
+  .app-card__cta .ic{width:13px; height:13px; fill:none; stroke:currentColor; stroke-width:2; stroke-linecap:round; stroke-linejoin:round; transition:transform .2s ease;}
+  html[lang="fa"] .app-card__cta:hover .ic{transform:translateX(-3px);}
+  html[lang="en"] .app-card__cta .ic{transform:scaleX(-1);}
+  html[lang="en"] .app-card__cta:hover .ic{transform:scaleX(-1) translateX(-3px);}
+
+  .case-studies{
+    margin-top:18px; padding:22px 24px 24px;
+    background:var(--glass); border:1px solid var(--border);
+    backdrop-filter:blur(24px) saturate(170%);
+    border-radius:22px; box-shadow:var(--card-shadow);
+    position:relative; overflow:hidden;
+  }
+  .case-studies::before{content:""; position:absolute; top:0; right:0; left:0; height:2px; background:linear-gradient(90deg, var(--teal), var(--teal-2), var(--amber)); opacity:.7;}
+  .case-studies__head{display:flex; align-items:center; gap:12px; flex-wrap:wrap; margin-bottom:16px;}
+  .case-studies__kicker{font-size:.62rem; letter-spacing:.14em; color:var(--teal); border:1px solid var(--border); background:var(--glass-2); padding:4px 10px; border-radius:100px;}
+  .case-studies__head h3{font-size:1rem; font-weight:800;}
+  .case-grid{display:grid; grid-template-columns:repeat(3, 1fr); gap:12px;}
+  .case-card{
+    display:flex; flex-direction:column; gap:8px; min-width:0;
+    padding:16px 16px 14px; border:1px solid var(--border-soft); border-radius:16px;
+    background:var(--glass-2); color:inherit; text-decoration:none;
+    transition:border-color .2s ease, transform .2s ease, background-color .2s ease;
+  }
+  .case-card:hover, .case-card:focus-visible{border-color:var(--teal); transform:translateY(-3px); background:var(--teal-dim);}
+  .case-card:focus-visible{outline:2px solid var(--teal); outline-offset:2px;}
+  .case-card__top{display:flex; align-items:center; gap:7px; flex-wrap:wrap;}
+  .case-card__dot{width:7px; height:7px; border-radius:50%; flex-shrink:0; background:var(--teal); box-shadow:0 0 0 3px var(--teal-dim); animation:pulse 2.2s ease-in-out infinite;}
+  .case-card__status{font-family:'IBM Plex Mono', monospace; font-size:.6rem; font-weight:600; letter-spacing:.12em; color:var(--teal);}
+  .case-card__id{font-size:.62rem; color:var(--text-dim); margin-inline-start:auto; overflow-wrap:anywhere;}
+  .case-card h4{font-size:.92rem; font-weight:800; line-height:1.55;}
+  .case-card p{font-size:.76rem; color:var(--text-muted); line-height:1.8;}
+  .case-card__url{display:inline-flex; align-items:center; gap:5px; margin-top:auto; padding-top:2px; font-size:.68rem; color:var(--teal); overflow-wrap:anywhere;}
+  .case-card__url::after{content:"↗"; font-family:'IBM Plex Mono', monospace; font-size:.72rem; opacity:.8;}
+
+  @media (max-width:900px){
+    .apps-grid{grid-template-columns:repeat(2, 1fr);}
+    .app-card, .app-card--w5, .app-card--w6{grid-column:span 1;}
+    .app-card--w7{grid-column:span 2;}
+    .case-grid{grid-template-columns:1fr;}
+  }
+  @media (max-width:600px){
+    .apps-grid{grid-template-columns:1fr;}
+    .app-card--w7{grid-column:span 1;}
+    .app-card__body{padding:16px 16px 18px;}
+    .case-studies{padding:18px 16px 18px;}
+  }
+  @media (prefers-reduced-motion: reduce){ .case-card__dot{animation:none;} }
 
   /* ---------- BLOG TEASER ---------- */
   .blog-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:16px;}
@@ -952,7 +1075,7 @@
     box-shadow:0 14px 34px -16px rgba(0,0,0,0.35);
     line-height:0;
   }
-  .qr-frame img{display:block; width:112px; height:112px; border-radius:3px;}
+  .qr-frame img{display:block; width:112px; height:112px; aspect-ratio:1 / 1; border-radius:3px;}
   a.qr-frame{display:inline-block; transition:transform .2s ease, box-shadow .25s ease;}
   a.qr-frame:hover, a.qr-frame:focus-visible{transform:translateY(-3px); box-shadow:0 20px 44px -16px rgba(0,0,0,0.45);}
   a.qr-frame:focus-visible{outline:2px solid var(--teal); outline-offset:3px;}
@@ -1020,12 +1143,14 @@
   /* ---------- COMMAND PALETTE (Cmd/Ctrl+K) ---------- */
   .cmdk-hint{
     display:flex; align-items:center; gap:5px;
+    direction:ltr; unicode-bidi:isolate; white-space:nowrap;
     font-family:'IBM Plex Mono', monospace; font-size:0.7rem; color:var(--text-dim);
     border:1px solid var(--border); background:var(--glass-2);
     padding:5px 9px; border-radius:8px; cursor:pointer; flex-shrink:0;
     transition:border-color .2s ease, color .2s ease;
   }
   .cmdk-hint:hover, .cmdk-hint:focus-visible{border-color:var(--teal); color:var(--teal);}
+  .cmdk-hint span, .cmdk-hint kbd{direction:ltr; unicode-bidi:isolate;}
   .cmdk-hint kbd{font-family:inherit;}
   @media (max-width:700px){ .cmdk-hint{display:none;} }
 
@@ -1236,6 +1361,7 @@
           <li><a href="#experience" data-en="Experience">تجربه</a></li>
           <li><a href="#education" data-en="Education">تحصیلات</a></li>
           <li><a href="#skills" data-en="Skills">مهارت‌ها</a></li>
+          <li><a href="#apps" data-en="Offline Apps">اپ‌های آفلاین</a></li>
           <li><a href="/blog/all/" data-en="Blog">وبلاگ</a></li>
           <li><a href="#contact" data-en="Contact">تماس</a></li>
         </ul>
@@ -1244,7 +1370,7 @@
         <button class="lang-opt" data-lang="fa">فا</button>
         <button class="lang-opt" data-lang="en">EN</button>
       </div>
-      <button class="cmdk-hint" id="cmdk-hint" aria-label="پالت فرمان (Ctrl K)" data-en-aria="Command palette (⌘ K)" data-en='<span>⌘</span><kbd>K</kbd>'><span>Ctrl</span><kbd>K</kbd></button>
+      <button class="cmdk-hint" id="cmdk-hint" dir="ltr" aria-label="پالت فرمان (Ctrl K)" data-en-aria="Command palette (Ctrl K)" data-en='<span>Ctrl</span><kbd>K</kbd>'><span>Ctrl</span><kbd>K</kbd></button>
       <div class="theme-toggle" role="group"  aria-label="حالت نمایش" data-en-aria="Appearance">
         <button class="theme-opt" data-mode="light"  aria-label="روشن" data-en-aria="Light"><svg class="ic" aria-hidden="true"><use href="#i-sun"/></svg></button>
         <button class="theme-opt" data-mode="dark"  aria-label="تاریک" data-en-aria="Dark"><svg class="ic" aria-hidden="true"><use href="#i-moon"/></svg></button>
@@ -1259,6 +1385,7 @@
     <a href="#experience" data-en="Experience">تجربه</a>
     <a href="#education" data-en="Education">تحصیلات</a>
     <a href="#skills" data-en="Skills">مهارت‌ها</a>
+    <a href="#apps" data-en="Offline Apps">اپ‌های آفلاین</a>
     <a href="/blog/all/" data-en="Blog">وبلاگ</a>
     <a href="#contact" data-en="Contact">تماس</a>
   </nav>
@@ -1558,8 +1685,168 @@
 
 
 <div class="section-divider"><span></span><span></span><span></span></div>
+<section id="apps" class="reveal">
+  <div class="section-head"><span class="tag">05</span><h2 data-en="Offline Apps Lab">ابزارها و اپ‌های آفلاین</h2><div class="rule"></div></div>
+  <div class="apps-intro">
+    <p data-en="Seven flagship apps out of 32 — no install, no account, no internet needed. Every one is a tiny PWA that runs fully offline on your phone or desktop.">هفت اپ پرچم‌دار از میان ۳۲ اپ آفلاین — بدون نصب، بدون حساب کاربری و بدون اینترنت. هر کدام یک PWA سبک است که روی گوشی و دسکتاپ کاملاً آفلاین کار می‌کند.</p>
+    <a class="apps-hub-cta" href="https://m38d1.github.io/mehdi-apps/" target="_blank" rel="noopener">
+      <span data-en="Browse all 32 offline apps">مشاهده همه‌ی ۳۲ اپ آفلاین</span>
+      <svg class="ic" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M10.5 3.5 6 8l4.5 4.5"/></svg>
+    </a>
+  </div>
+  <div class="apps-grid">
+    <article class="app-card app-card--w7" style="--app-acc:#059669;--app-acc2:#2563EB">
+      <a class="app-card__cover" href="https://m38d1.github.io/mehdi-apps/apps/expense-ledger-fa/" target="_blank" rel="noopener" aria-label="باز کردن دخل‌وخرج ماهانه" data-en-aria="Open Expense Ledger">
+        <img src="assets/apps/expense-ledger-fa.webp" width="1280" height="720" loading="lazy" decoding="async" alt="">
+      </a>
+      <div class="app-card__body">
+        <div class="app-card__meta">
+          <span class="app-card__pill" data-en="Finance &amp; Money">مالی و حساب</span>
+          <span class="app-card__flag mono" dir="ltr">PWA · OFFLINE</span>
+        </div>
+        <h3 class="app-card__title"><a href="https://m38d1.github.io/mehdi-apps/apps/expense-ledger-fa/" target="_blank" rel="noopener"><span data-en="Expense Ledger">دخل‌وخرج ماهانه</span></a></h3>
+        <p class="app-card__desc" data-en="Log income and expenses, set budgets and watch a six-month trend chart — all stored on your device.">ثبت درآمد و هزینه، بودجه‌بندی و نمودار روند شش‌ماهه — همه روی دستگاه خودتان.</p>
+        <a class="app-card__cta" href="https://m38d1.github.io/mehdi-apps/apps/expense-ledger-fa/" target="_blank" rel="noopener">
+          <span data-en="Open app">باز کردن اپ</span>
+          <svg class="ic" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M10.5 3.5 6 8l4.5 4.5"/></svg>
+        </a>
+      </div>
+    </article>
+    <article class="app-card app-card--w5" style="--app-acc:#9333EA">
+      <a class="app-card__cover" href="https://m38d1.github.io/mehdi-apps/apps/movies-list-fa/" target="_blank" rel="noopener" aria-label="باز کردن فیلم و سریال" data-en-aria="Open Movies &amp; Series">
+        <img src="assets/apps/movies-list-fa.webp" width="1280" height="720" loading="lazy" decoding="async" alt="">
+      </a>
+      <div class="app-card__body">
+        <div class="app-card__meta">
+          <span class="app-card__pill" data-en="Media &amp; Entertainment">رسانه و سرگرمی</span>
+          <span class="app-card__flag mono" dir="ltr">PWA · OFFLINE</span>
+        </div>
+        <h3 class="app-card__title"><a href="https://m38d1.github.io/mehdi-apps/apps/movies-list-fa/" target="_blank" rel="noopener"><span data-en="Movies &amp; Series">فیلم و سریال</span></a></h3>
+        <p class="app-card__desc" data-en="Your personal watchlist: now watching, watch queue and finished — on your phone, no internet needed.">لیست تماشای شخصی: در حال تماشا، صف تماشا و دیده‌شده‌ها — روی گوشی، بدون اینترنت.</p>
+        <a class="app-card__cta" href="https://m38d1.github.io/mehdi-apps/apps/movies-list-fa/" target="_blank" rel="noopener">
+          <span data-en="Open app">باز کردن اپ</span>
+          <svg class="ic" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M10.5 3.5 6 8l4.5 4.5"/></svg>
+        </a>
+      </div>
+    </article>
+    <article class="app-card app-card--w4" style="--app-acc:#4F46E5">
+      <a class="app-card__cover" href="https://m38d1.github.io/mehdi-apps/apps/pmbok8-offline/" target="_blank" rel="noopener" aria-label="باز کردن راهنمای PMBOK 8" data-en-aria="Open PMBOK 8 Guide">
+        <img src="assets/apps/pmbok8-offline.webp" width="1280" height="720" loading="lazy" decoding="async" alt="">
+      </a>
+      <div class="app-card__body">
+        <div class="app-card__meta">
+          <span class="app-card__pill" data-en="Learning">آموزش</span>
+          <span class="app-card__flag mono" dir="ltr">PWA · OFFLINE</span>
+        </div>
+        <h3 class="app-card__title"><a href="https://m38d1.github.io/mehdi-apps/apps/pmbok8-offline/" target="_blank" rel="noopener"><span data-en="PMBOK 8 Guide">راهنمای PMBOK 8</span></a></h3>
+        <p class="app-card__desc" data-en="The 40-process matrix, 6 principles, 68 Leitner flashcards and a 63-question quiz for PMBOK 8th Ed. — offline.">ماتریس ۴۰ فرآیند، ۶ اصل، ۶۸ فلش‌کارت لایتنر و ۶۳ تست PMBOK ویرایش هشتم — آفلاین.</p>
+        <a class="app-card__cta" href="https://m38d1.github.io/mehdi-apps/apps/pmbok8-offline/" target="_blank" rel="noopener">
+          <span data-en="Open app">باز کردن اپ</span>
+          <svg class="ic" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M10.5 3.5 6 8l4.5 4.5"/></svg>
+        </a>
+      </div>
+    </article>
+    <article class="app-card app-card--w4" style="--app-acc:#4F46E5;--app-acc2:#22D3EE">
+      <a class="app-card__cover" href="https://m38d1.github.io/mehdi-apps/apps/arshad-it-offline/" target="_blank" rel="noopener" aria-label="باز کردن معلم ارشد IT" data-en-aria="Open IT Master Tutor">
+        <img src="assets/apps/arshad-it-offline.webp" width="1280" height="720" loading="lazy" decoding="async" alt="">
+      </a>
+      <div class="app-card__body">
+        <div class="app-card__meta">
+          <span class="app-card__pill" data-en="Learning">آموزش</span>
+          <span class="app-card__flag mono" dir="ltr">PWA · OFFLINE</span>
+        </div>
+        <h3 class="app-card__title"><a href="https://m38d1.github.io/mehdi-apps/apps/arshad-it-offline/" target="_blank" rel="noopener"><span data-en="IT Master Tutor">معلم ارشد IT</span></a></h3>
+        <p class="app-card__desc" data-en="From-zero offline course for Iran&#39;s IT master&#39;s exam (code 1276): 6 subjects, 36 lessons, 216 flashcards and 180 tests.">دورهٔ آفلاین کنکور ارشد IT کد ۱۲۷۶ از صفر — ۶ درس، ۳۶ درسنامه، ۲۱۶ فلش‌کارت و ۱۸۰ تست.</p>
+        <a class="app-card__cta" href="https://m38d1.github.io/mehdi-apps/apps/arshad-it-offline/" target="_blank" rel="noopener">
+          <span data-en="Open app">باز کردن اپ</span>
+          <svg class="ic" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M10.5 3.5 6 8l4.5 4.5"/></svg>
+        </a>
+      </div>
+    </article>
+    <article class="app-card app-card--w4" style="--app-acc:#059669;--app-acc2:#2563EB">
+      <a class="app-card__cover" href="https://m38d1.github.io/mehdi-apps/apps/fa-invoice/" target="_blank" rel="noopener" aria-label="باز کردن فاکتور و پیش‌فاکتور" data-en-aria="Open Persian Invoice">
+        <img src="assets/apps/fa-invoice.webp" width="1280" height="720" loading="lazy" decoding="async" alt="">
+      </a>
+      <div class="app-card__body">
+        <div class="app-card__meta">
+          <span class="app-card__pill" data-en="Finance &amp; Money">مالی و حساب</span>
+          <span class="app-card__flag mono" dir="ltr">PWA · OFFLINE</span>
+        </div>
+        <h3 class="app-card__title"><a href="https://m38d1.github.io/mehdi-apps/apps/fa-invoice/" target="_blank" rel="noopener"><span data-en="Persian Invoice">فاکتور و پیش‌فاکتور</span></a></h3>
+        <p class="app-card__desc" data-en="Persian invoices and proforma bills with auto totals, amount in words and a one-page A4 print.">فاکتور و پیش‌فاکتور فارسی با محاسبهٔ خودکار، مبلغ به حروف و خروجی یک‌صفحه‌ای A4.</p>
+        <a class="app-card__cta" href="https://m38d1.github.io/mehdi-apps/apps/fa-invoice/" target="_blank" rel="noopener">
+          <span data-en="Open app">باز کردن اپ</span>
+          <svg class="ic" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M10.5 3.5 6 8l4.5 4.5"/></svg>
+        </a>
+      </div>
+    </article>
+    <article class="app-card app-card--w6" style="--app-acc:#D97706;--app-acc2:#B45309">
+      <a class="app-card__cover" href="https://m38d1.github.io/mehdi-apps/apps/triple-calendar/" target="_blank" rel="noopener" aria-label="باز کردن تقویم سه‌گانه" data-en-aria="Open Triple Calendar">
+        <img src="assets/apps/triple-calendar.webp" width="1280" height="720" loading="lazy" decoding="async" alt="">
+      </a>
+      <div class="app-card__body">
+        <div class="app-card__meta">
+          <span class="app-card__pill" data-en="Time &amp; Planning">زمان و برنامه</span>
+          <span class="app-card__flag mono" dir="ltr">PWA · OFFLINE</span>
+        </div>
+        <h3 class="app-card__title"><a href="https://m38d1.github.io/mehdi-apps/apps/triple-calendar/" target="_blank" rel="noopener"><span data-en="Triple Calendar">تقویم سه‌گانه</span></a></h3>
+        <p class="app-card__desc" data-en="Jalali, Gregorian and Hijri calendars with date conversion and an age calculator — fully offline.">تقویم شمسی، میلادی و قمری با تبدیل تاریخ و محاسبهٔ سن — کامل آفلاین.</p>
+        <a class="app-card__cta" href="https://m38d1.github.io/mehdi-apps/apps/triple-calendar/" target="_blank" rel="noopener">
+          <span data-en="Open app">باز کردن اپ</span>
+          <svg class="ic" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M10.5 3.5 6 8l4.5 4.5"/></svg>
+        </a>
+      </div>
+    </article>
+    <article class="app-card app-card--w6" style="--app-acc:#9333EA;--app-acc2:#C084FC">
+      <a class="app-card__cover" href="https://m38d1.github.io/mehdi-apps/apps/party-games-fa/" target="_blank" rel="noopener" aria-label="باز کردن بازی‌های دورهمی" data-en-aria="Open Party Games">
+        <img src="assets/apps/party-games-fa.webp" width="1280" height="720" loading="lazy" decoding="async" alt="">
+      </a>
+      <div class="app-card__body">
+        <div class="app-card__meta">
+          <span class="app-card__pill" data-en="Media &amp; Entertainment">رسانه و سرگرمی</span>
+          <span class="app-card__flag mono" dir="ltr">PWA · OFFLINE</span>
+        </div>
+        <h3 class="app-card__title"><a href="https://m38d1.github.io/mehdi-apps/apps/party-games-fa/" target="_blank" rel="noopener"><span data-en="Party Games">بازی‌های دورهمی</span></a></h3>
+        <p class="app-card__desc" data-en="An illustrated guide to 6 party games with 3D role cards, timers and a scorekeeper.">راهنمای تصویری ۶ بازی جمعی با کارت‌های نقش سه‌بعدی، تایمر و امتیازشمار.</p>
+        <a class="app-card__cta" href="https://m38d1.github.io/mehdi-apps/apps/party-games-fa/" target="_blank" rel="noopener">
+          <span data-en="Open app">باز کردن اپ</span>
+          <svg class="ic" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M10.5 3.5 6 8l4.5 4.5"/></svg>
+        </a>
+      </div>
+    </article>
+  </div>
+
+  <div class="case-studies">
+    <div class="case-studies__head">
+      <span class="case-studies__kicker mono" dir="ltr">CASE_STUDIES</span>
+      <h3 data-en="Case Studies — live achievements">مطالعهٔ موردی — دستاوردهای زنده</h3>
+    </div>
+    <div class="case-grid">
+      <a class="case-card" href="https://m38d1.github.io/mehdi-apps/apps/pmbok8-offline/" target="_blank" rel="noopener">
+        <span class="case-card__top"><span class="case-card__dot" aria-hidden="true"></span><span class="case-card__status" data-en="LIVE">زنده</span><span class="case-card__id mono" dir="ltr">pmbok8-offline</span></span>
+        <h4><span data-en="PMBOK 8 Guide">راهنمای PMBOK ۸</span></h4>
+        <p data-en="Interactive offline study guide for PMBOK 8th Ed.: 40-process matrix, 6 principles, 68 Leitner flashcards and a 63-question quiz.">دفترچهٔ تعاملی آفلاین PMBOK ویرایش هشتم: ماتریس ۴۰ فرآیند، ۶ اصل، ۶۸ فلش‌کارت لایتنر و ۶۳ تست.</p>
+        <span class="case-card__url mono" dir="ltr">m38d1.github.io/mehdi-apps</span>
+      </a>
+      <a class="case-card" href="https://data.mehdiaskari.ir" target="_blank" rel="noopener">
+        <span class="case-card__top"><span class="case-card__dot" aria-hidden="true"></span><span class="case-card__status" data-en="LIVE">زنده</span><span class="case-card__id mono" dir="ltr">mehdi-data-hub-worker</span></span>
+        <h4><span data-en="Data Hub Worker">دیتا هاب ورکر</span></h4>
+        <p data-en="Unified free Cloudflare Worker updater that feeds live rates, movies, football and games data to the offline apps.">به‌روزرسان یکپارچه و رایگان روی Cloudflare Worker برای داده‌های زندهٔ نرخ، فیلم، فوتبال و بازی‌ها.</p>
+        <span class="case-card__url mono" dir="ltr">data.mehdiaskari.ir</span>
+      </a>
+      <a class="case-card" href="https://m38d1.github.io/mehdi-apps/apps/party-games-fa/" target="_blank" rel="noopener">
+        <span class="case-card__top"><span class="case-card__dot" aria-hidden="true"></span><span class="case-card__status" data-en="LIVE">زنده</span><span class="case-card__id mono" dir="ltr">party-rooms-online-v2</span></span>
+        <h4><span data-en="Party Rooms v2">اتاق‌های دورهمی v2</span></h4>
+        <p data-en="5-digit room multiplayer engine on WebSockets and Durable Objects: Charades (Esm-Famil), Spyfall and Mafia.">موتور چندنفرهٔ اتاق ۵رقمی روی WebSocket و Durable Objects: اسم‌فامیل، جاسوس و مافیا.</p>
+        <span class="case-card__url mono" dir="ltr">m38d1.github.io/mehdi-apps/apps/party-games-fa</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<div class="section-divider"><span></span><span></span><span></span></div>
 <section id="blog" class="reveal">
-  <div class="section-head"><span class="tag">05</span><h2 data-en="Blog">وبلاگ</h2><div class="rule"></div></div>
+  <div class="section-head"><span class="tag">06</span><h2 data-en="Blog">وبلاگ</h2><div class="rule"></div></div>
   <input class="blog-search" id="blog-search" type="search" placeholder="جست‌وجو در ۳ نوشته آخر…" aria-label="جست‌وجو در نوشته‌ها">
   <div class="blog-grid" id="blog-grid"><noscript><a href="/blog/all/" style="color:var(--teal)">مشاهده‌ی وبلاگ</a></noscript></div>
   <div class="blog-more"><a href="/blog/all/" data-en="All posts">همه‌ی نوشته‌ها</a><a href="/project-controls/" data-en="Project Controls" style="margin-inline-start:10px">کنترل پروژه</a><a href="/lab/" data-en="Interactive tools" style="margin-inline-start:10px">ابزارهای تعاملی</a></div>
@@ -1567,7 +1854,7 @@
 
 <div class="section-divider"><span></span><span></span><span></span></div>
 <section id="contact" class="reveal">
-  <div class="section-head"><span class="tag">06</span><h2 data-en="Contact">تماس</h2><div class="rule"></div></div>
+  <div class="section-head"><span class="tag">07</span><h2 data-en="Contact">تماس</h2><div class="rule"></div></div>
   <div class="contact-panel">
     <div>
       <h2 data-en="Let&#39;s talk about everything">بیایید در مورد همه‌چیز صحبت کنیم</h2>
@@ -1579,7 +1866,7 @@
       <a class="contact-link" href="https://github.com/m38d1" target="_blank" rel="noopener" data-en='<span class="ic"><svg class="brand" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8"/></svg></span> GitHub &nbsp;<span class="mono">github.com/m38d1</span>'><span class="ic"><svg class="brand" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8"/></svg></span> گیت‌هاب &nbsp;<span class="mono">github.com/m38d1</span></a>
     </div>
     <div class="qr-card">
-      <a class="qr-frame" href="mehdi-askari.vcf" download title="mehdi-askari.vcf"><img src="qr-contact.svg" width="128" height="128" alt="QR code: save Mehdi Askari contact" loading="lazy" decoding="async"></a>
+      <a class="qr-frame" href="mehdi-askari.vcf" download title="mehdi-askari.vcf"><img src="qr-contact.svg" width="112" height="112" alt="QR code: save Mehdi Askari contact" loading="eager" decoding="async"></a>
       <span class="qr-label" data-en='<svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M12.5 16a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7m.5-5.5v1h1a.5.5 0 0 1 0 1h-1v1a.5.5 0 0 1-1 0v-1h-1a.5.5 0 0 1 0-1h1v-1a.5.5 0 0 1 1 0M11 5a3 3 0 1 1-6 0 3 3 0 0 1 6 0M8 9c-2.976 0-5.417 1.972-5.987 4.583a.79.79 0 0 0 .762.968h5.45a3.98 3.98 0 0 1-.65-2.5A4 4 0 0 1 8 9"/></svg> Scan to save contact'><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M12.5 16a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7m.5-5.5v1h1a.5.5 0 0 1 0 1h-1v1a.5.5 0 0 1-1 0v-1h-1a.5.5 0 0 1 0-1h1v-1a.5.5 0 0 1 1 0M11 5a3 3 0 1 1-6 0 3 3 0 0 1 6 0M8 9c-2.976 0-5.417 1.972-5.987 4.583a.79.79 0 0 0 .762.968h5.45a3.98 3.98 0 0 1-.65-2.5A4 4 0 0 1 8 9"/></svg> <span data-en="Scan or tap to save contact">اسکن یا کلیک برای ذخیره مخاطب</span></span>
     </div>
   </div>
@@ -2059,6 +2346,7 @@
         { icon:'i-briefcase', group: lang==='en'?'Go to':'برو به', fa:'تجربه', en:'Experience', run:()=>jump('#experience') },
         { icon:'i-cap', group: lang==='en'?'Go to':'برو به', fa:'تحصیلات', en:'Education', run:()=>jump('#education') },
         { icon:'i-tools', group: lang==='en'?'Go to':'برو به', fa:'مهارت‌ها', en:'Skills', run:()=>jump('#skills') },
+        { icon:'i-flask', group: lang==='en'?'Go to':'برو به', fa:'اپ‌های آفلاین', en:'Offline Apps', run:()=>jump('#apps') },
         { icon:'i-flask', group: lang==='en'?'Go to':'برو به', fa:'آزمایشگاه', en:'Lab', run:()=>{ location.href='/lab/'; } },
         { icon:'i-book', group: lang==='en'?'Go to':'برو به', fa:'مرکز کنترل پروژه', en:'Project Controls', run:()=>{ location.href='/project-controls/'; } },
         { icon:'i-book', group: lang==='en'?'Go to':'برو به', fa:'وبلاگ', en:'Blog', run:()=>{ location.href='/blog/all/'; } },
@@ -2069,6 +2357,7 @@
         { icon:'i-copy', group: lang==='en'?'Copy':'کپی', fa:'کپی شماره تماس', en:'Copy phone number', run:(el)=> copyText('09991231110', el) },
         { icon:'i-github', group: lang==='en'?'Open':'باز کردن', fa:'باز کردن گیت‌هاب', en:'Open GitHub', run:()=> window.open('https://github.com/m38d1','_blank') },
         { icon:'i-link', group: lang==='en'?'Open':'باز کردن', fa:'باز کردن وبلاگ ITHA', en:'Open ITHA blog', run:()=> window.open('https://blog.itha.ir/','_blank') },
+        { icon:'i-link', group: lang==='en'?'Open':'باز کردن', fa:'باز کردن آزمایشگاه اپ‌های آفلاین', en:'Open offline apps lab', run:()=> window.open('https://m38d1.github.io/mehdi-apps/','_blank') },
         { icon:'i-download', group: lang==='en'?'Action':'عملیات', fa:'دانلود رزومه (PDF)', en:'Download resume (PDF)', run:()=> downloadResume() },
         { icon:'i-arrow-up', group: lang==='en'?'Action':'عملیات', fa:'برو به بالای صفحه', en:'Scroll to top', run:()=> window.scrollTo({top:0, behavior:'smooth'}) },
       ];

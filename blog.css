@@ -6,20 +6,21 @@
 }
 html[data-theme="dark"]{
   color-scheme:dark;
-  --bg: #08090D;
-  --mesh1: rgba(91,140,255,0.16);
-  --mesh2: rgba(47,224,196,0.13);
-  --mesh3: rgba(246,178,85,0.07);
-  --glass: rgba(255,255,255,0.06);
-  --glass-2: rgba(255,255,255,0.11);
-  --border: rgba(255,255,255,0.16);
-  --border-soft: rgba(255,255,255,0.09);
-  --text: #F3F5F7;
-  --text-muted: #A9B3C1;
-  --text-dim: #95A0AE;
+  /* Obsidian Calm — #0D1117 deep calm surface, quiet borders, same accents */
+  --bg: #0D1117;
+  --mesh1: rgba(91,140,255,0.14);
+  --mesh2: rgba(47,224,196,0.11);
+  --mesh3: rgba(246,178,85,0.06);
+  --glass: rgba(255,255,255,0.045);
+  --glass-2: rgba(255,255,255,0.085);
+  --border: rgba(255,255,255,0.12);
+  --border-soft: rgba(255,255,255,0.065);
+  --text: #F3F5F8;
+  --text-muted: #A6B0BE;
+  --text-dim: #8E9AA9;
   --red: #E88C7C;
-  --teal-dim: rgba(47,224,196,0.14);
-  --card-shadow: inset 0 1px 1px rgba(255,255,255,0.16), inset 0 -1px 1px rgba(0,0,0,0.3), 0 24px 70px -30px rgba(0,0,0,0.6);
+  --teal-dim: rgba(47,224,196,0.13);
+  --card-shadow: inset 0 1px 1px rgba(255,255,255,0.09), inset 0 -1px 1px rgba(0,0,0,0.35), 0 24px 70px -30px rgba(0,0,0,0.72);
 }
 html[data-theme="light"]{
   color-scheme:light;
